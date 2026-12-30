@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sms_bottom_nav_daily">Daily</string>
+    <string name="sms_bottom_nav_messages">Messages</string>
+    <string name="sms_bottom_nav_star">SMS assistant</string>
+    <string name="sms_pick_contact">Select contact</string>
+    <string name="sms_search_contacts">Search contacts</string>
+    <string name="sms_group_send_not_supported">Group messaging is not supported</string>
+    <string name="sms_non_text_send_not_supported">Images, audio and attachments are not supported</string>
+    <string name="sms_invalid_recipient">Invalid recipient</string>
+    <string name="sms_recipient_number">Recipient number</string>
+</resources>

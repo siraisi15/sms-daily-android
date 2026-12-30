@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sms_bottom_nav_daily">日报</string>
+    <string name="sms_bottom_nav_messages">信息</string>
+    <string name="sms_bottom_nav_star">短信助手</string>
+    <string name="sms_pick_contact">选择联系人</string>
+    <string name="sms_search_contacts">搜索联系人</string>
+    <string name="sms_group_send_not_supported">当前版本不支持群发</string>
+    <string name="sms_non_text_send_not_supported">当前版本不支持发送图片、语音或附件</string>
+    <string name="sms_invalid_recipient">无效的收件人</string>
+    <string name="sms_recipient_number">收件人号码</string>
+</resources>

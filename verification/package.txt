@@ -1,0 +1,10 @@
+C684D26FD0AB42A6946EDE17CE1A32983A4BDB38D7598C80DED5FE6EA07F49A1
+32612080
+Verified using v2 scheme (APK Signature Scheme v2): true
+Signer #1 certificate SHA-256 digest: 3d0403f027a250c4e2a72a01731140ff7d1f4ffa74dfd33f523818247e257429
+signatureExit=0
+zipalignExit=0
+permissionDiff=0
+package: name='org.fossify.messages.debug' versionCode='27' versionName='1.10.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'

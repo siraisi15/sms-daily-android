@@ -1,0 +1,14 @@
+AssistantLogicTest passed: 337 checks
+AssistantV5Test passed: 79 checks
+Palette tests passed
+12-345678 parsed=12-345678 route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+12-3456A parsed=12-3456A route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+72-8041 parsed=72-8041 route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+5-12-309 parsed=5-12-309 route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+72 8041 parsed=72 8041 route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+89-12345-67 parsed=89-12345-67 route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+12-34ABCD parsed=12-34ABCD route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+72 804123 parsed=72 804123 route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+72 8041A parsed=72 8041A route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+4 8 1 6 3 2 parsed=4 8 1 6 3 2 route=ASK sanitized=自提码 [取件码已隐藏] 怎么用？
+Report tests passed
