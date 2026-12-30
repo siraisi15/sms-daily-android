@@ -1,11 +1,13 @@
 # 短信日报 · 开发交接
 
-**当前可用版本为 v0.5，原开发机工程根目录为 `D:\Projects\SMS-v05-integration`。** 新会话先读本文件，再按本次需求打开源码和 [RESULT.md](RESULT.md)。这里只记录已实现行为和用户偏好。用户新提出的需求优先，历史问题不等于待办。
+**当前本地交付为 v0.5.1 会话排序修复版，原开发机工程根目录为 `D:\Projects\SMS-v05-integration`。** 新会话先读本文件，再按本次需求打开源码和 [RESULT.md](RESULT.md)。这里只记录已实现行为和用户偏好。用户新提出的需求优先，历史问题不等于待办。
 
 ## 交付状态
 
+- v0.5.1 详情见 [验收记录末节](RESULT.md)。应用内仍显示 v0.5，基线包保留。排查接收问题时，先区分系统是否投递到 SmsReceiver、是否写入收件箱、会话时间是否为零。排序修复与后台唤醒分开验证。努比亚真机允许关联启动后，已通过一次卡 2 进程退出收信测试。
+
 - 已用 ADB 保留数据覆盖安装到努比亚 Z70 Ultra（NX733J），回读 APK 哈希一致。交付时仍持有默认短信角色，`ZTE_WRITE_MSG` 为 allow。真机后台清理是否准时、真实模型回答质量尚待用户体验。
-- 本地交付包 `artifacts/SMS-v05-integration-foss-debug.apk` 的 SHA-256 为 `C684D26FD0AB42A6946EDE17CE1A32983A4BDB38D7598C80DED5FE6EA07F49A1`。[签名和包信息](verification/package.txt) 中有证书指纹。v0.5 是项目版本，Android 仍显示 `1.10.3`、versionCode 27，包名 `org.fossify.messages.debug`。核验安装结果要看 APK 哈希。
+- v0.5 基线包 `artifacts/SMS-v05-integration-foss-debug.apk` 的 SHA-256 为 `C684D26FD0AB42A6946EDE17CE1A32983A4BDB38D7598C80DED5FE6EA07F49A1`。[签名和包信息](verification/package.txt) 中有证书指纹。v0.5 是项目版本，Android 仍显示 `1.10.3`、versionCode 27，包名 `org.fossify.messages.debug`。核验安装结果要看 APK 哈希。
 - 基于 Fossify Messages 的 Android 工程。保留 [LICENSE](LICENSE) 和上游声明。前一版在 `D:\Projects\SMS-v04-integration`，旧版验收资料在 `D:\Projects\SMS-v04-review`。不要把 v0.4 只发送分类计数的旧断言套回 v0.5。
 - 用户习惯用中文沟通，关注额度。优先复用已有实现，少输出大段日志。之前常由 DeepSeek 开发、Codex 设计和复核，也可独立完成。后台用命令行做事，电脑桌面和真机点按交给用户。安装按当次授权执行，旧版安装许可不能当作以后每版的自动授权。
 
@@ -92,6 +94,8 @@ Get-FileHash -LiteralPath $apk -Algorithm SHA256
 - 摘要回归建议加入一条范围外短信、银行消费、带连字符取件码和验证码。输入「近一周摘要」，对照展开预览，再取消，确认未扣费且没有空答案历史。检查 `12-345678` 可完整复制且脱敏后没有残余后缀。
 - 自动删除回归同时测试两条普通验证码、锁定验证码、旧短信和取件提醒。分别验证关停取消、5 分钟前保留、到时仅删除目标，并检查通知与会话缓存。[计时证据](verification/expiry-timing.txt)
 - 获得本次安装授权后，按 `& $adb -s $serial install -r $apk` 保留数据覆盖。若签名冲突，先核对调试证书，勿直接卸载。努比亚若出现「无法保存消息」，除默认短信角色外还要排查 `ZTE_WRITE_MSG`。避免记录或分享设备标识和短信内容。
+- 努比亚「前台能收、退出进程后漏收」要单独测。掌心管家 → 工具 → 应用管控 → 按应用 → 信息（确认是本项目安装包），检查自启动和关联启动。可用 `adb -s <设备> shell dumpsys AutoLaunch -p org.fossify.messages.debug` 只读核对策略。仅有默认短信角色、允许写短信或省电白名单不代表系统一定会唤醒应用。
+- 验证时先让应用退到后台，确认进程已退出且 `stopped=false`，再由用户从另一台手机发普通测试短信。不要用「强行停止」模拟进程回收。检查系统投递时间、进程启动、收件箱入库及通知，最后打开会话列表检查排序。只记录必要的状态，不收集正文或号码。
 - 新 APK 另命名保存到 `artifacts/`，在 `verification/` 保存脱敏证据，更新 `RESULT.md` 和本文件顶部的版本、路径、哈希、已测与未测范围。用户偏好简明交付，明确是否已装机。
 
 下次可直接对 AI 说「先读工程根目录的 AGENTS.md 和 RESULT.md，基于当前交付版继续，具体需求见本条消息。」

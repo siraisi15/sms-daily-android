@@ -65,6 +65,7 @@ class SmsReceiver : BroadcastReceiver() {
                     subject = subject,
                     body = body,
                     date = date,
+                    dateSent = parts.first().timestampMillis.takeIf { it > 0L } ?: date,
                     threadId = threadId,
                     subscriptionId = subscriptionId,
                     status = status
@@ -81,6 +82,7 @@ class SmsReceiver : BroadcastReceiver() {
         subject: String,
         body: String,
         date: Long,
+        dateSent: Long,
         read: Int = 0,
         threadId: Long,
         type: Int = Telephony.Sms.MESSAGE_TYPE_INBOX,
@@ -95,6 +97,7 @@ class SmsReceiver : BroadcastReceiver() {
             subject = subject,
             body = body,
             date = date,
+            dateSent = dateSent,
             read = read,
             threadId = threadId,
             type = type,

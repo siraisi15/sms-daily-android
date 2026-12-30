@@ -1,11 +1,23 @@
 # 短信日报
 
-基于 [Fossify Messages](https://github.com/FossifyOrg/Messages) 的 Android 短信应用，当前项目版本为 v0.5。支持双卡文本收发、短信分类日报、批量删除和可选的 AI 摘要。
+基于 [Fossify Messages](https://github.com/FossifyOrg/Messages) 的 Android 短信应用，当前项目版本为 v0.5.1。支持双卡文本收发、短信分类日报、批量删除和可选的 AI 摘要。
 
 - **日报** 按日期和类别查看明细。长按短信进入多选，可全选或取消全选。确认删除会移除系统短信。
 - **信息** 直接使用通讯录显示名，输入框左侧可切换 SIM 卡。
 - **短信助手** 快递、收支及清理候选在本机处理。点顶部模型名进入设置，可以配置接口、密钥、自定义提示词和预算。用量费用为本机估算。
 - **验证码清理** 在「短信助手 → AI 模型设置 → 本机清理」开启。默认关闭。启用后，新收到且符合规则的验证码短信将在约 5 分钟后永久删除，未读短信也会删除。后台限制可能导致延迟。
+
+## 下载与安装
+
+**[下载 v0.5.1 APK](https://github.com/siraisi15/sms-daily-android/releases/download/v0.5.1/SMS-Daily-v0.5.1-foss-debug.apk)** · [更新说明与校验文件](https://github.com/siraisi15/sms-daily-android/releases/tag/v0.5.1)
+
+适用于 Android 8.0 及以上。这是使用 Android Debug 证书签名的可调试测试版。安装后系统可能显示「信息」和版本号 `1.10.3 (27)`，日报页仍显示 v0.5。请按发布页的 SHA-256 核对安装包。
+
+1. 打开应用，按需授予短信和通知权限。使用收发功能时，将本应用设为默认短信应用。
+2. **努比亚用户**可以在「掌心管家 → 工具 → 应用管控 → 按应用」中找到本应用，检查自启动和关联启动。若发送时提示无法保存，还需检查「写入短信」权限。菜单可能因系统版本而异。
+3. 切到后台后，用另一台手机发一条普通短信，先观察通知，再打开收件箱确认。若仍漏收，请暂时切回原默认短信应用。
+
+v0.5.1 修复了会话时间异常导致新短信排到列表末尾的问题。后台唤醒另受系统启动设置影响。详见[验收记录](RESULT.md)。
 
 ## 数据与隐私
 
@@ -19,10 +31,10 @@
 .\gradlew.bat :app:assembleFossDebug
 ```
 
-Linux 或 macOS 使用 `./gradlew :app:assembleFossDebug`。调试包输出到 `app/build/outputs/apk/foss/debug/`，包名为 `org.fossify.messages.debug`。本仓库不含签名私钥和 APK。在其他环境生成的调试签名可能与原设备安装版本不同。
+Linux 或 macOS 使用 `./gradlew :app:assembleFossDebug`。调试包输出到 `app/build/outputs/apk/foss/debug/`，包名为 `org.fossify.messages.debug`。签名私钥未纳入仓库，调试 APK 随 GitHub Release 发布。在其他环境生成的调试签名可能与原设备安装版本不同。
 
 ## 开发与验收
 
-[开发交接](AGENTS.md) 包含模块索引、原开发机的环境示例和测试命令。[v0.5 验收记录](RESULT.md) 包含合成数据测试结果及已知限制。请只在隔离模拟器上执行短信写入和删除测试。
+[开发交接](AGENTS.md) 包含模块索引、原开发机的环境示例和测试命令。[验收记录](RESULT.md) 包含合成数据测试结果及已知限制。请只在隔离模拟器上执行短信写入和删除测试。
 
 本项目沿用上游 [GNU GPL v3 许可证](LICENSE)。

@@ -348,6 +348,22 @@ fun Context.getUnreadCountsByThread(): Map<Long, Int> {
     return result
 }
 
+// Some SMS providers report zero for a thread whose newest inbox row lacks date_sent.
+// Only consult message metadata for affected threads, without modifying existing SMS.
+private fun Context.latestSmsDateMillis(threadId: Long): Long {
+    return try {
+        contentResolver.query(
+            Sms.CONTENT_URI,
+            arrayOf(Sms.DATE),
+            "${Sms.THREAD_ID} = ? AND ${Sms.TYPE} != ?",
+            arrayOf(threadId.toString(), Sms.MESSAGE_TYPE_DRAFT.toString()),
+            "${Sms.DATE} DESC"
+        )?.use { cursor -> if (cursor.moveToFirst()) cursor.getLong(0) else 0L } ?: 0L
+    } catch (_: RuntimeException) {
+        0L
+    }
+}
+
 fun Context.getConversations(
     threadId: Long? = null,
     privateContacts: ArrayList<SimpleContact> = ArrayList(),
@@ -395,6 +411,7 @@ fun Context.getConversations(
             }
 
             var date = cursor.getLongValue(Threads.DATE)
+            if (date <= 0L) date = latestSmsDateMillis(id)
             if (date.toString().length > 10) {
                 date /= 1000
             }
@@ -823,6 +840,7 @@ fun Context.insertNewSMS(
     subject: String,
     body: String,
     date: Long,
+    dateSent: Long,
     read: Int,
     threadId: Long,
     type: Int,
@@ -834,6 +852,7 @@ fun Context.insertNewSMS(
         put(Sms.SUBJECT, subject)
         put(Sms.BODY, body)
         put(Sms.DATE, date)
+        put(Sms.DATE_SENT, dateSent)
         put(Sms.READ, read)
         put(Sms.THREAD_ID, threadId)
         put(Sms.TYPE, type)
